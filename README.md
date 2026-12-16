@@ -14,7 +14,7 @@
 - **Themes:** Aurora, Night Red, Solar and Matrix, plus glow, brightness and a warm night tint from 20:00 to 07:00.
 - **Layouts:** one large clock, or two widgets side by side. Quiet display hides the controls.
 - **Focus timer:** 5, 15, 25 or 45 minutes with pause and reset. It is visual only: no sound, no notification, and it resets when the app closes.
-- **Weather:** off by default. Pick from 18 cities; it never asks for your location.
+- **Weather:** off by default. Pick from 18 cities, in Celsius or Fahrenheit; it never asks for your location.
 - **Screen care:** optional small pixel shifts each minute, disabled when your system asks for reduced motion.
 - **Local settings:** preferences stay on your device.
 

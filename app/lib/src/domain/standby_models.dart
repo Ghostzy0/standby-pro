@@ -7,6 +7,21 @@ enum ClockStyle { digital, analog, flip, text }
 
 enum StandbyWidgetType { clock, weather, calendar, music }
 
+enum TemperatureUnit {
+  celsius('Celsius'),
+  fahrenheit('Fahrenheit');
+
+  const TemperatureUnit(this.label);
+
+  final String label;
+
+  /// Formats a Celsius reading in this unit, rounded to a whole degree.
+  String format(double celsius) {
+    final value = this == fahrenheit ? celsius * 9 / 5 + 32 : celsius;
+    return '${value.round()}°';
+  }
+}
+
 const standbyWeatherCities = <String>[
   'Berlin',
   'Cairo',
@@ -134,6 +149,7 @@ class StandbySettings {
     this.glowIntensity = 0.28,
     this.weatherEnabled = false,
     this.weatherCity = 'London',
+    this.temperatureUnit = TemperatureUnit.celsius,
   });
 
   final StandbyLayoutMode layoutMode;
@@ -154,6 +170,7 @@ class StandbySettings {
   final double glowIntensity;
   final bool weatherEnabled;
   final String weatherCity;
+  final TemperatureUnit temperatureUnit;
 
   ThemePreset get theme => themeById(activeThemeId);
 
@@ -176,6 +193,7 @@ class StandbySettings {
     double? glowIntensity,
     bool? weatherEnabled,
     String? weatherCity,
+    TemperatureUnit? temperatureUnit,
   }) {
     return StandbySettings(
       layoutMode: layoutMode ?? this.layoutMode,
@@ -197,6 +215,7 @@ class StandbySettings {
       glowIntensity: glowIntensity ?? this.glowIntensity,
       weatherEnabled: weatherEnabled ?? this.weatherEnabled,
       weatherCity: weatherCity ?? this.weatherCity,
+      temperatureUnit: temperatureUnit ?? this.temperatureUnit,
     );
   }
 
@@ -220,6 +239,7 @@ class StandbySettings {
       'glowIntensity': glowIntensity,
       'weatherEnabled': weatherEnabled,
       'weatherCity': weatherCity,
+      'temperatureUnit': temperatureUnit.name,
     };
   }
 
@@ -308,6 +328,11 @@ class StandbySettings {
       ),
       weatherEnabled: boolValue('weatherEnabled', defaults.weatherEnabled),
       weatherCity: city,
+      temperatureUnit: _enumFromName(
+        TemperatureUnit.values,
+        json['temperatureUnit'],
+        defaults.temperatureUnit,
+      ),
     );
   }
 
@@ -331,7 +356,8 @@ class StandbySettings {
         other.fontWeight == fontWeight &&
         _sameDouble(other.glowIntensity, glowIntensity) &&
         other.weatherEnabled == weatherEnabled &&
-        other.weatherCity == weatherCity;
+        other.weatherCity == weatherCity &&
+        other.temperatureUnit == temperatureUnit;
   }
 
   @override
@@ -354,6 +380,7 @@ class StandbySettings {
     glowIntensity,
     weatherEnabled,
     weatherCity,
+    temperatureUnit,
   );
 }
 
@@ -383,9 +410,9 @@ class WeatherSnapshot {
 
   final String city;
   final String condition;
-  final int temperatureCelsius;
-  final int? highCelsius;
-  final int? lowCelsius;
+  final double temperatureCelsius;
+  final double? highCelsius;
+  final double? lowCelsius;
   final DateTime updatedAt;
 }
 
@@ -447,9 +474,9 @@ class IntegrationSnapshotBundle {
       weather: WeatherSnapshot(
         city: city,
         condition: 'Mostly cloudy',
-        temperatureCelsius: 16 + seed % 8,
-        highCelsius: 21 + seed % 6,
-        lowCelsius: 10 + seed % 5,
+        temperatureCelsius: 16.0 + seed % 8,
+        highCelsius: 21.0 + seed % 6,
+        lowCelsius: 10.0 + seed % 5,
         updatedAt: now,
       ),
       calendar: CalendarSnapshot(

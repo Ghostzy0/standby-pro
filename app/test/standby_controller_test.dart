@@ -155,7 +155,7 @@ void main() {
   });
 }
 
-WeatherSnapshot _snapshot(String city, int temperature) => WeatherSnapshot(
+WeatherSnapshot _snapshot(String city, double temperature) => WeatherSnapshot(
   city: city,
   condition: 'Clear',
   temperatureCelsius: temperature,

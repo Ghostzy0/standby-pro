@@ -26,6 +26,7 @@ void main() {
       glowIntensity: 0.61,
       weatherEnabled: true,
       weatherCity: 'Tokyo',
+      temperatureUnit: TemperatureUnit.fahrenheit,
     );
 
     final roundTrip = StandbySettings.fromJson(settings.toJson());
@@ -35,6 +36,28 @@ void main() {
       roundTrip.copyWith(layoutMode: StandbyLayoutMode.duo).layoutMode,
       StandbyLayoutMode.duo,
     );
+  });
+
+  test('settings saved before the unit choice stay on Celsius', () {
+    final json = const StandbySettings(weatherCity: 'Sydney').toJson()
+      ..remove('temperatureUnit');
+
+    final settings = StandbySettings.fromJson(json);
+    expect(settings.weatherCity, 'Sydney');
+    expect(settings.temperatureUnit, TemperatureUnit.celsius);
+    expect(
+      StandbySettings.fromJson({'temperatureUnit': 'kelvin'}).temperatureUnit,
+      TemperatureUnit.celsius,
+    );
+  });
+
+  test('temperature units convert before rounding', () {
+    expect(TemperatureUnit.celsius.format(18.6), '19°');
+    // Converting an already rounded 19 would give 66.
+    expect(TemperatureUnit.fahrenheit.format(18.5), '65°');
+    expect(TemperatureUnit.fahrenheit.format(0), '32°');
+    expect(TemperatureUnit.fahrenheit.format(-40), '-40°');
+    expect(TemperatureUnit.celsius.format(-0.4), '0°');
   });
 
   test('settings repository persists and restores settings', () async {

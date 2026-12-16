@@ -38,9 +38,9 @@ void main() {
         contains('temperature_2m_max'),
       );
       expect(result.city, 'Tokyo');
-      expect(result.temperatureCelsius, 19);
-      expect(result.highCelsius, 21);
-      expect(result.lowCelsius, 12);
+      expect(result.temperatureCelsius, 18.6);
+      expect(result.highCelsius, 21.2);
+      expect(result.lowCelsius, 12.4);
       expect(result.updatedAt, DateTime.utc(2026, 10, 23, 13));
       service.close();
     },

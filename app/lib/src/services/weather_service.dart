@@ -117,7 +117,7 @@ class WeatherService {
     return WeatherSnapshot(
       city: city,
       condition: _conditionForCode(weatherCode),
-      temperatureCelsius: temperature.round(),
+      temperatureCelsius: temperature,
       highCelsius: high,
       lowCelsius: low,
       updatedAt: providerLocalTime.subtract(Duration(seconds: offsetSeconds)),
@@ -126,7 +126,7 @@ class WeatherService {
 
   Future<WeatherSnapshot> fetchLondonWeather() => fetchWeather('London');
 
-  (int?, int?) _dailyExtremes(
+  (double?, double?) _dailyExtremes(
     Map<String, dynamic> daily,
     DateTime currentTime,
   ) {
@@ -153,7 +153,7 @@ class WeatherService {
         ? rawLow
         : null;
     if (high != null && low != null && high < low) return (null, null);
-    return (high?.round(), low?.round());
+    return (high, low);
   }
 
   DateTime? _parseProviderLocalTime(String value) {
