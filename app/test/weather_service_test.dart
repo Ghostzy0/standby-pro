@@ -156,4 +156,42 @@ void main() {
       service.close();
     }
   });
+
+  test('keeps cloud cover and drizzle distinct from rain', () async {
+    const expected = {
+      0: 'Clear',
+      1: 'Mainly clear',
+      2: 'Partly cloudy',
+      3: 'Overcast',
+      45: 'Foggy',
+      51: 'Drizzle',
+      55: 'Drizzle',
+      56: 'Freezing drizzle',
+      57: 'Freezing drizzle',
+      61: 'Rain',
+      71: 'Snow',
+      80: 'Rain',
+      85: 'Snow',
+      95: 'Thunderstorms',
+    };
+    for (final MapEntry(key: code, value: condition) in expected.entries) {
+      final service = WeatherService(client: _clientFor(weatherCode: code));
+      final result = await service.fetchWeather('London');
+      expect(result.condition, condition, reason: 'WMO code $code');
+      service.close();
+    }
+  });
 }
+
+MockClient _clientFor({int weatherCode = 0}) => MockClient(
+  (_) async => http.Response('''
+    {
+      "utc_offset_seconds": 0,
+      "current": {
+        "temperature_2m": 18,
+        "weather_code": $weatherCode,
+        "time": "2026-10-23T13:00"
+      }
+    }
+  ''', 200),
+);
