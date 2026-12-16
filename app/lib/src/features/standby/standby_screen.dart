@@ -754,7 +754,7 @@ class _AboutScreen extends StatelessWidget {
     body: _Page(
       title: 'A quieter place for time.',
       subtitle:
-          'Standby Pro 1.1.0 preview · open-source Flutter bedside display.',
+          'Standby Pro 1.2.0 preview · open-source Flutter bedside display.',
       children: [
         const _Section('What works here'),
         const Text(
@@ -781,7 +781,7 @@ class _AboutScreen extends StatelessWidget {
           onPressed: () => showLicensePage(
             context: context,
             applicationName: 'Standby Pro',
-            applicationVersion: '1.1.0 preview',
+            applicationVersion: '1.2.0 preview',
           ),
           child: const Text('Open-source licences'),
         ),

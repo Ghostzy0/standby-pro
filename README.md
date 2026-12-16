@@ -4,7 +4,7 @@
 
 **[Try it in your browser](https://ghostzy0.github.io/standby-pro/demo/)** · [Setup guide](https://ghostzy0.github.io/standby-pro/guide.html) · [Releases](https://github.com/Ghostzy0/standby-pro/releases) · [Privacy](https://ghostzy0.github.io/standby-pro/privacy.html) · [Contribute](#contribute)
 
-![Standby Pro showing a large digital clock beside the weather card](docs/assets/browser-display.png)
+![Standby Pro showing a large digital clock beside live weather for Paris](docs/assets/browser-weather.png)
 
 > **Status: preview.** The browser version works today. Android and iOS build from source, but there is no signed app to install yet, and it has not been tested on physical phones ([#4](https://github.com/Ghostzy0/standby-pro/issues/4)).
 
@@ -47,12 +47,12 @@ This is a **source and browser-preview release**. No production signed APK/IPA i
 
 ## Reproduce the recorded release
 
-Recorded toolchain: Flutter **3.41.9**, Dart **3.11.5**. [Dated build evidence](docs/evidence/native-hosted-builds-2026-10-24.md) records the tested hosts and native configurations. Preview.2 bundles the full app MIT notice in the licence screen; source CI passes 44 tests, analysis and web compilation.
+Recorded toolchain: Flutter **3.41.9**, Dart **3.11.5**. [Dated build evidence](docs/evidence/native-hosted-builds-2026-10-24.md) records the tested hosts and native configurations. Version 1.2.0-preview.1 passes 50 tests, analysis and web compilation on a local Windows host; native builds were last recorded for 1.1.0-preview.2.
 
 ```sh
 git clone https://github.com/Ghostzy0/standby-pro.git
 cd standby-pro
-git checkout v1.1.0-preview.3 # recorded release
+git checkout v1.2.0-preview.1 # recorded release
 cd app
 flutter pub get --enforce-lockfile
 flutter analyze
@@ -66,7 +66,7 @@ The [Flutter checks](https://github.com/Ghostzy0/standby-pro/actions/workflows/f
 
 Preferences retain their v1 key; invalid fields use safe defaults. Weather remains disabled when migrating old settings. Removing the app/site storage clears local preferences. A signing-identity change can require reinstalling and losing settings. Baseline and improved builds retain the same package ID and are alternative builds of one lineage.
 
-AI setup prompt: “Clone Ghostzy0/standby-pro at v1.1.0-preview.3. Read CONTEXT.md and release notes, use Flutter 3.41.9, run locked dependencies, analysis and tests. Report native signing/device gaps before building.”
+AI setup prompt: “Clone Ghostzy0/standby-pro at v1.2.0-preview.1. Read CONTEXT.md and release notes, use Flutter 3.41.9, run locked dependencies, analysis and tests. Report native signing/device gaps before building.”
 
 ## Preserved baseline and provenance
 
