@@ -1,21 +1,41 @@
 # Standby Pro
 
-An independent, open-source Flutter bedside clock with four original faces and themes, Single/Duo layouts, optional city weather and a local visual focus timer.
+**An open-source bedside clock for a phone, tablet or browser tab you leave on the nightstand.** Four clock faces, four dark themes, optional weather and a quiet focus timer. No account, ads or analytics.
 
-**[Try the browser preview](https://ghostzy0.github.io/standby-pro/demo/) · [Setup guide](https://ghostzy0.github.io/standby-pro/guide.html) · [Releases](https://github.com/Ghostzy0/standby-pro/releases) · [Privacy](https://ghostzy0.github.io/standby-pro/privacy.html)**
+**[Try it in your browser](https://ghostzy0.github.io/standby-pro/demo/)** · [Setup guide](https://ghostzy0.github.io/standby-pro/guide.html) · [Releases](https://github.com/Ghostzy0/standby-pro/releases) · [Privacy](https://ghostzy0.github.io/standby-pro/privacy.html) · [Contribute](#contribute)
 
-![Standby Pro running in a fresh browser preview](docs/assets/browser-display.png)
+![Standby Pro showing a large digital clock beside the weather card](docs/assets/browser-display.png)
 
-Actual Flutter browser capture with fresh local settings, 1200×700. Browser preview evidence does not establish native phone behaviour.
+> **Status: preview.** The browser version works today. Android and iOS build from source, but there is no signed app to install yet, and it has not been tested on physical phones ([#4](https://github.com/Ghostzy0/standby-pro/issues/4)).
 
-## What you can do
+## Features
 
-- Choose Digital, Analog, Flip or Text clocks and Aurora, Night Red, Solar or Matrix themes.
-- Use a single clock or two widgets, choose a preset in Layouts, and restore controls from Quiet display.
-- Change 12/24-hour time, seconds, glow, brightness, scheduled night tint (20:00–07:00 local), and optional minute-level pixel shifts. System reduced-motion preferences disable pixel shifting.
-- Run a 5/15/25/45 minute visual focus session, pause and reset. It has no sound, notification or background-alarm guarantee and resets when the app closes.
-- Enable Open-Meteo weather for London, New York, Tokyo or Sydney. Requests are off by default; real provider temperatures, timestamps, loading and errors are shown. Refresh is manual or triggered by enable/city change.
-- Keep local display settings, with defensive migration of the existing `standby_settings_v1` preferences.
+- **Clocks:** Digital, Analog, Flip and Text faces, in 12 or 24-hour time, with optional seconds.
+- **Themes:** Aurora, Night Red, Solar and Matrix, plus glow, brightness and a warm night tint from 20:00 to 07:00.
+- **Layouts:** one large clock, or two widgets side by side. Quiet display hides the controls.
+- **Focus timer:** 5, 15, 25 or 45 minutes with pause and reset. It is visual only: no sound, no notification, and it resets when the app closes.
+- **Weather:** off by default. Pick London, New York, Tokyo or Sydney; it never asks for your location.
+- **Screen care:** optional small pixel shifts each minute, disabled when your system asks for reduced motion.
+- **Local settings:** preferences stay on your device.
+
+![The Layouts screen with ready-made clock arrangements](docs/assets/layouts.png)
+
+## Run it from source
+
+You need Flutter **3.41.9** (Dart 3.11.5).
+
+```sh
+git clone https://github.com/Ghostzy0/standby-pro.git
+cd standby-pro/app
+flutter pub get --enforce-lockfile
+flutter run -d chrome
+```
+
+Android also needs JDK 17 and the Android SDK. iOS needs macOS, Xcode and CocoaPods. The [setup guide](https://ghostzy0.github.io/standby-pro/guide.html) covers installing, updating and removing it.
+
+## Contribute
+
+New contributors are welcome. Start with a [good first issue](https://github.com/Ghostzy0/standby-pro/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), or test on a real phone and report what you see in [#4](https://github.com/Ghostzy0/standby-pro/issues/4). [CONTRIBUTING.md](CONTRIBUTING.md) has the setup and the checks to run.
 
 ## Know the limits
 
@@ -25,14 +45,14 @@ Android can request screen-on and window brightness while the app is visible; th
 
 This is a **source and browser-preview release**. No production signed APK/IPA is supplied. Physical Android/iPhone, TalkBack/VoiceOver, signing/update identity, charging/lock-screen, battery/thermal/OLED acceptance remain [tracked gaps](https://github.com/Ghostzy0/standby-pro/issues/4).
 
-## Build and verify
+## Reproduce the recorded release
 
-Recorded toolchain: Flutter **3.41.9**, Dart **3.11.5**. [Dated build evidence](docs/evidence/native-hosted-builds-2026-10-24.md) records the tested hosts and native configurations. Preview.2 bundles the full app MIT notice in the licence screen; source CI passes44 tests, analysis and web compilation.
+Recorded toolchain: Flutter **3.41.9**, Dart **3.11.5**. [Dated build evidence](docs/evidence/native-hosted-builds-2026-10-24.md) records the tested hosts and native configurations. Preview.2 bundles the full app MIT notice in the licence screen; source CI passes 44 tests, analysis and web compilation.
 
 ```sh
 git clone https://github.com/Ghostzy0/standby-pro.git
 cd standby-pro
-git checkout v1.1.0-preview.3
+git checkout v1.1.0-preview.3 # recorded release
 cd app
 flutter pub get --enforce-lockfile
 flutter analyze
@@ -40,19 +60,19 @@ flutter test
 flutter build web --release --base-href /standby-pro/demo/ --no-web-resources-cdn
 ```
 
-For local serving, keep that base path or rebuild with `--base-href /`. Android additionally needs JDK17 and a compatible Android SDK/Gradle; configure release signing outside Git. The improved release configuration no longer falls back to debug signing. iOS needs macOS/Xcode/CocoaPods and signing for a physical phone. See [setup, installation, update and uninstall](https://ghostzy0.github.io/standby-pro/guide.html) and versioned [release notes](docs/releases/).
+For local serving, keep that base path or rebuild with `--base-href /`. Android additionally needs JDK 17 and a compatible Android SDK/Gradle; configure release signing outside Git. The improved release configuration no longer falls back to debug signing. iOS needs macOS/Xcode/CocoaPods and signing for a physical phone. See [setup, installation, update and uninstall](https://ghostzy0.github.io/standby-pro/guide.html) and versioned [release notes](docs/releases/).
 
 The [Flutter checks](https://github.com/Ghostzy0/standby-pro/actions/workflows/flutter.yml) workflow runs locked dependency resolution, analysis, tests and web compilation when app code changes. Maintainers can use **Run workflow** with `android-debug` or `ios-simulator` to check native compilation on a standard GitHub-hosted runner. These jobs publish no binary and establish no physical-device, accessibility or production-signing acceptance. The versioned preview above remains the recorded release.
 
 Preferences retain their v1 key; invalid fields use safe defaults. Weather remains disabled when migrating old settings. Removing the app/site storage clears local preferences. A signing-identity change can require reinstalling and losing settings. Baseline and improved builds retain the same package ID and are alternative builds of one lineage.
 
-AI setup prompt: “Clone Ghostzy0/standby-pro at v1.1.0-preview.3. Read CONTEXT.md and release notes, use Flutter3.41.9, run locked dependencies, analysis and tests. Report native signing/device gaps before building.”
+AI setup prompt: “Clone Ghostzy0/standby-pro at v1.1.0-preview.3. Read CONTEXT.md and release notes, use Flutter 3.41.9, run locked dependencies, analysis and tests. Report native signing/device gaps before building.”
 
 ## Preserved baseline and provenance
 
-The existing repository, original history and community remain intact. [v1.0.0-baseline.1](https://github.com/Ghostzy0/standby-pro/releases/tag/v1.0.0-baseline.1) tags exact historical source9ce5e167. All10 existing tests and analysis passed on the current host before app changes.
+The existing repository, original history and community remain intact. [v1.0.0-baseline.1](https://github.com/Ghostzy0/standby-pro/releases/tag/v1.0.0-baseline.1) tags exact historical source 9ce5e167. All 10 existing tests and analysis passed on the current host before app changes.
 
-A separate [standby-pro-baseline](https://github.com/Ghostzy0/standby-pro-baseline) repository preserves all83 original app files with SHA256 provenance. Its baseline.2 packaging patch restores original ignored Gradle wrapper files; no app redesign is mixed into that baseline. Historical third-party listing captures remain in old Git but are excluded from the current distribution. [Fidelity boundaries](docs/releases/provenance-and-fidelity.md) explain why no faithful third-party replica is claimed.
+A separate [standby-pro-baseline](https://github.com/Ghostzy0/standby-pro-baseline) repository preserves all 83 original app files with SHA256 provenance. Its baseline.2 packaging patch restores original ignored Gradle wrapper files; no app redesign is mixed into that baseline. Historical third-party listing captures remain in old Git but are excluded from the current distribution. [Fidelity boundaries](docs/releases/provenance-and-fidelity.md) explain why no faithful third-party replica is claimed.
 
 ## Project and evidence
 
@@ -64,6 +84,6 @@ A separate [standby-pro-baseline](https://github.com/Ghostzy0/standby-pro-baseli
 
 ## Privacy, dependencies and licence
 
-No account, ads, payments or analytics. Preferences stay on device. Optional weather exposes IP and selected public-city coordinates to Open-Meteo. Weather data: **Open-Meteo, CC BY4.0**; its free endpoint is **noncommercial** under [provider terms](https://open-meteo.com/en/terms). Monetised distribution needs suitable service rights; no paid fallback is configured.
+No account, ads, payments or analytics. Preferences stay on device. Optional weather exposes IP and selected public-city coordinates to Open-Meteo. Weather data: **Open-Meteo, CC BY 4.0**; its free endpoint is **noncommercial** under [provider terms](https://open-meteo.com/en/terms). Monetised distribution needs suitable service rights; no paid fallback is configured.
 
 Original source is [MIT](LICENSE). Resolved dependency licences are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) and the app licence screen; [inventory](docs/dependencies.md). No competitor artwork is bundled. Read [contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md).
