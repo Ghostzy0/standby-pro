@@ -1,5 +1,14 @@
 # Change and patch log
 
+## v1.2.0-preview.1 — weather, 16 December 2026
+
+- Fixes overcast skies being shown as "Partly cloudy" and drizzle being shown as "Rain" (#16).
+- Adds a Celsius or Fahrenheit choice. Saved settings stay on Celsius (#17).
+- Offers 18 cities instead of 4, still without location permission (#18).
+- Rewrites the README opening and adds a first pull request guide.
+
+Verification: 50 tests, analysis and the web release build pass locally on Windows with Flutter 3.41.9. No native build was made for this version, and device acceptance remains open in #4.
+
 ## v1.1.0-preview.3 — timer pause feedback, 25 October 2026
 
 - A paused session now says Paused and offers Resume focus. Reset, choosing a fresh duration and completion keep distinct ready/complete states. The existing injected-clock regression covers pause hold, resume, reset and completion; total test count stays44. App build advances to1.1.0+4. Source CI passes44 tests, analysis and web compilation; a clean compiled-browser run verifies the corrected pause/resume/reset feedback. Native simulator validation of the fixed package remains pending and is recorded separately.

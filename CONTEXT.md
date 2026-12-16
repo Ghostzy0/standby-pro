@@ -4,6 +4,7 @@ Updated25 October2026. Resumed by explicit owner instruction; existing Standby s
 
 ## Source and version
 
+- Latest source: 1.2.0+5, tag v1.2.0-preview.1 (16 December 2026). Weather labels, Fahrenheit and 18 cities; 50 tests. Checked locally on Windows, web build only. Everything below dates from October 2026.
 - Historical source:9ce5e1676a1eae2681037d75eb354cd76addf207, tag v1.0.0-baseline.1 in this repository; app1.0.0+1.
 - Improved app:1.1.0+4, source/web preview.3 published atf7d72ab4bb1df766723ac1094daece49cb46f087; preview.2/app1.1.0+3 stays immutable. Earlier preview.1 remains immutable. Engine, interface, typography and documentation are separate focused PRs. No production signed native binary is claimed.
 - Flutter3.41.9/Dart3.11.5; existing dependencies locked. Android package ID com.ytchannel.standbypro. Preferences retain standby_settings_v1. New weather opt-in fields default off for migrated data.
