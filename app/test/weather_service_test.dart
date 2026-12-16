@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:standby_pro/src/domain/standby_models.dart';
 import 'package:standby_pro/src/services/weather_service.dart';
 
 void main() {
@@ -37,9 +38,9 @@ void main() {
         contains('temperature_2m_max'),
       );
       expect(result.city, 'Tokyo');
-      expect(result.temperatureCelsius, 19);
-      expect(result.highCelsius, 21);
-      expect(result.lowCelsius, 12);
+      expect(result.temperatureCelsius, 18.6);
+      expect(result.highCelsius, 21.2);
+      expect(result.lowCelsius, 12.4);
       expect(result.updatedAt, DateTime.utc(2026, 10, 23, 13));
       service.close();
     },
@@ -95,7 +96,7 @@ void main() {
       }),
     );
 
-    await expectLater(service.fetchWeather('Paris'), throwsArgumentError);
+    await expectLater(service.fetchWeather('Atlantis'), throwsArgumentError);
     expect(requestCount, 0);
     service.close();
   });
@@ -156,4 +157,59 @@ void main() {
       service.close();
     }
   });
+
+  test('every selectable city has its own coordinates', () async {
+    final requested = <String>{};
+    final service = WeatherService(
+      client: MockClient((request) async {
+        final query = request.url.queryParameters;
+        requested.add('${query['latitude']},${query['longitude']}');
+        return http.Response('unavailable', 503);
+      }),
+    );
+
+    for (final city in standbyWeatherCities) {
+      await expectLater(service.fetchWeather(city), throwsStateError);
+    }
+    expect(requested, hasLength(standbyWeatherCities.length));
+    service.close();
+  });
+
+  test('keeps cloud cover and drizzle distinct from rain', () async {
+    const expected = {
+      0: 'Clear',
+      1: 'Mainly clear',
+      2: 'Partly cloudy',
+      3: 'Overcast',
+      45: 'Foggy',
+      51: 'Drizzle',
+      55: 'Drizzle',
+      56: 'Freezing drizzle',
+      57: 'Freezing drizzle',
+      61: 'Rain',
+      71: 'Snow',
+      80: 'Rain',
+      85: 'Snow',
+      95: 'Thunderstorms',
+    };
+    for (final MapEntry(key: code, value: condition) in expected.entries) {
+      final service = WeatherService(client: _clientFor(weatherCode: code));
+      final result = await service.fetchWeather('London');
+      expect(result.condition, condition, reason: 'WMO code $code');
+      service.close();
+    }
+  });
 }
+
+MockClient _clientFor({int weatherCode = 0}) => MockClient(
+  (_) async => http.Response('''
+    {
+      "utc_offset_seconds": 0,
+      "current": {
+        "temperature_2m": 18,
+        "weather_code": $weatherCode,
+        "time": "2026-10-23T13:00"
+      }
+    }
+  ''', 200),
+);

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:standby_pro/src/app.dart';
 import 'package:standby_pro/src/domain/standby_models.dart';
 import 'package:standby_pro/src/features/standby/widgets/clock_faces.dart';
+import 'package:standby_pro/src/features/standby/widgets/integration_cards.dart';
 import 'package:standby_pro/src/features/timer/focus_timer_screen.dart';
 
 void main() {
@@ -179,6 +180,76 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('Standby Pro'), findsOneWidget);
     expect(find.byTooltip('Quiet display'), findsOneWidget);
+  });
+
+  testWidgets('weather card shows every temperature in the chosen unit', (
+    tester,
+  ) async {
+    Future<void> pumpCard(TemperatureUnit unit) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: WeatherCard(
+            snapshot: WeatherSnapshot(
+              city: 'New York',
+              condition: 'Overcast',
+              temperatureCelsius: 18.5,
+              highCelsius: 21.2,
+              lowCelsius: 12.4,
+              updatedAt: DateTime.utc(2026, 10, 23, 13),
+            ),
+            settings: StandbySettings(
+              weatherEnabled: true,
+              weatherCity: 'New York',
+              temperatureUnit: unit,
+            ),
+            isLive: true,
+          ),
+        ),
+      ),
+    );
+
+    await pumpCard(TemperatureUnit.fahrenheit);
+    expect(find.text('65°'), findsOneWidget);
+    expect(find.text('High 70° · Low 54°'), findsOneWidget);
+    expect(find.textContaining('Fahrenheit'), findsOneWidget);
+
+    await pumpCard(TemperatureUnit.celsius);
+    expect(find.text('19°'), findsOneWidget);
+    expect(find.text('High 21° · Low 12°'), findsOneWidget);
+    expect(find.textContaining('Celsius'), findsOneWidget);
+  });
+
+  testWidgets('settings offers the temperature unit and saves it', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const StandbyProApp(initialSettings: StandbySettings()),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+
+    final field = find.byKey(
+      const ValueKey('Temperature unit-TemperatureUnit.celsius'),
+    );
+    await tester.scrollUntilVisible(
+      field,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(field);
+    await tester.pumpAndSettle();
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fahrenheit').last);
+    await tester.pumpAndSettle();
+
+    final preferences = await SharedPreferences.getInstance();
+    expect(
+      preferences.getString('standby_settings_v1'),
+      contains('"temperatureUnit":"fahrenheit"'),
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('sample calendar and unavailable audio are labelled as such', (

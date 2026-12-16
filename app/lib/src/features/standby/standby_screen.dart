@@ -597,11 +597,14 @@ class _Settings extends StatelessWidget {
         _Choice<String>(
           label: 'Weather city',
           value: s.weatherCity,
-          items: {
-            for (final city in ['London', 'New York', 'Tokyo', 'Sydney'])
-              city: city,
-          },
+          items: {for (final city in standbyWeatherCities) city: city},
           onChanged: (v) => save(s.copyWith(weatherCity: v)),
+        ),
+        _Choice<TemperatureUnit>(
+          label: 'Temperature unit',
+          value: s.temperatureUnit,
+          items: {for (final unit in TemperatureUnit.values) unit: unit.label},
+          onChanged: (v) => save(s.copyWith(temperatureUnit: v)),
         ),
         const Padding(
           padding: EdgeInsets.all(16),

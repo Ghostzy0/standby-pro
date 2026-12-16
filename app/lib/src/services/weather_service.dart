@@ -14,10 +14,24 @@ class WeatherService {
   bool _closed = false;
 
   static const _locations = <String, (String, String)>{
+    'Berlin': ('52.5200', '13.4050'),
+    'Cairo': ('30.0444', '31.2357'),
+    'Chicago': ('41.8781', '-87.6298'),
+    'Delhi': ('28.6139', '77.2090'),
+    'Dubai': ('25.2048', '55.2708'),
+    'Lagos': ('6.5244', '3.3792'),
     'London': ('51.5072', '-0.1276'),
+    'Los Angeles': ('34.0522', '-118.2437'),
+    'Mexico City': ('19.4326', '-99.1332'),
+    'Mumbai': ('19.0760', '72.8777'),
+    'Nairobi': ('-1.2921', '36.8219'),
     'New York': ('40.7128', '-74.0060'),
-    'Tokyo': ('35.6762', '139.6503'),
+    'Paris': ('48.8566', '2.3522'),
+    'São Paulo': ('-23.5505', '-46.6333'),
+    'Singapore': ('1.3521', '103.8198'),
     'Sydney': ('-33.8688', '151.2093'),
+    'Tokyo': ('35.6762', '139.6503'),
+    'Toronto': ('43.6532', '-79.3832'),
   };
   static const _weatherCodes = <int>{
     0,
@@ -103,7 +117,7 @@ class WeatherService {
     return WeatherSnapshot(
       city: city,
       condition: _conditionForCode(weatherCode),
-      temperatureCelsius: temperature.round(),
+      temperatureCelsius: temperature,
       highCelsius: high,
       lowCelsius: low,
       updatedAt: providerLocalTime.subtract(Duration(seconds: offsetSeconds)),
@@ -112,7 +126,7 @@ class WeatherService {
 
   Future<WeatherSnapshot> fetchLondonWeather() => fetchWeather('London');
 
-  (int?, int?) _dailyExtremes(
+  (double?, double?) _dailyExtremes(
     Map<String, dynamic> daily,
     DateTime currentTime,
   ) {
@@ -139,7 +153,7 @@ class WeatherService {
         ? rawLow
         : null;
     if (high != null && low != null && high < low) return (null, null);
-    return (high?.round(), low?.round());
+    return (high, low);
   }
 
   DateTime? _parseProviderLocalTime(String value) {
@@ -186,8 +200,12 @@ class WeatherService {
 
   String _conditionForCode(int code) {
     if (code == 0) return 'Clear';
-    if (code <= 3) return 'Partly cloudy';
+    if (code == 1) return 'Mainly clear';
+    if (code == 2) return 'Partly cloudy';
+    if (code == 3) return 'Overcast';
     if (code <= 48) return 'Foggy';
+    if (code <= 55) return 'Drizzle';
+    if (code <= 57) return 'Freezing drizzle';
     if (code <= 67 || (code >= 80 && code <= 82)) return 'Rain';
     if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) {
       return 'Snow';

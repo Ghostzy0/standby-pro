@@ -20,6 +20,7 @@ class WeatherCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = settings.weatherEnabled;
+    final unit = settings.temperatureUnit;
     final matching = snapshot.city == settings.weatherCity;
     final hasData = enabled && matching && isLive;
     return Column(
@@ -44,7 +45,7 @@ class WeatherCard extends StatelessWidget {
           )
         else if (hasData) ...[
           Text(
-            '${snapshot.temperatureCelsius}°',
+            unit.format(snapshot.temperatureCelsius),
             style: TextStyle(
               color: settings.theme.foregroundColor,
               fontSize: 80,
@@ -55,7 +56,7 @@ class WeatherCard extends StatelessWidget {
           Text(snapshot.condition, style: const TextStyle(fontSize: 18)),
           if (snapshot.highCelsius != null && snapshot.lowCelsius != null)
             Text(
-              'High ${snapshot.highCelsius}° · Low ${snapshot.lowCelsius}°',
+              'High ${unit.format(snapshot.highCelsius!)} · Low ${unit.format(snapshot.lowCelsius!)}',
               style: const TextStyle(color: Color(0xFFB1BBCB)),
             ),
           const SizedBox(height: 12),
@@ -88,9 +89,9 @@ class WeatherCard extends StatelessWidget {
             icon: const Icon(Icons.refresh),
             label: Text(loading ? 'Refreshing…' : 'Refresh weather'),
           ),
-          const Text(
-            'Open-Meteo · CC BY 4.0\nCelsius · City selection, not GPS',
-            style: TextStyle(
+          Text(
+            'Open-Meteo · CC BY 4.0\n${unit.label} · City selection, not GPS',
+            style: const TextStyle(
               color: Color(0xFFB1BBCB),
               fontSize: 12,
               height: 1.5,
