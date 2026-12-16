@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:standby_pro/src/domain/standby_models.dart';
 import 'package:standby_pro/src/services/weather_service.dart';
 
 void main() {
@@ -95,7 +96,7 @@ void main() {
       }),
     );
 
-    await expectLater(service.fetchWeather('Paris'), throwsArgumentError);
+    await expectLater(service.fetchWeather('Atlantis'), throwsArgumentError);
     expect(requestCount, 0);
     service.close();
   });
@@ -155,6 +156,23 @@ void main() {
       );
       service.close();
     }
+  });
+
+  test('every selectable city has its own coordinates', () async {
+    final requested = <String>{};
+    final service = WeatherService(
+      client: MockClient((request) async {
+        final query = request.url.queryParameters;
+        requested.add('${query['latitude']},${query['longitude']}');
+        return http.Response('unavailable', 503);
+      }),
+    );
+
+    for (final city in standbyWeatherCities) {
+      await expectLater(service.fetchWeather(city), throwsStateError);
+    }
+    expect(requested, hasLength(standbyWeatherCities.length));
+    service.close();
   });
 
   test('keeps cloud cover and drizzle distinct from rain', () async {

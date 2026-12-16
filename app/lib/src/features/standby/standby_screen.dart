@@ -597,10 +597,7 @@ class _Settings extends StatelessWidget {
         _Choice<String>(
           label: 'Weather city',
           value: s.weatherCity,
-          items: {
-            for (final city in ['London', 'New York', 'Tokyo', 'Sydney'])
-              city: city,
-          },
+          items: {for (final city in standbyWeatherCities) city: city},
           onChanged: (v) => save(s.copyWith(weatherCity: v)),
         ),
         const Padding(

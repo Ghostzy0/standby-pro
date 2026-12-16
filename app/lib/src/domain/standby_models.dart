@@ -7,7 +7,26 @@ enum ClockStyle { digital, analog, flip, text }
 
 enum StandbyWidgetType { clock, weather, calendar, music }
 
-const standbyWeatherCities = <String>['London', 'New York', 'Tokyo', 'Sydney'];
+const standbyWeatherCities = <String>[
+  'Berlin',
+  'Cairo',
+  'Chicago',
+  'Delhi',
+  'Dubai',
+  'Lagos',
+  'London',
+  'Los Angeles',
+  'Mexico City',
+  'Mumbai',
+  'Nairobi',
+  'New York',
+  'Paris',
+  'São Paulo',
+  'Singapore',
+  'Sydney',
+  'Tokyo',
+  'Toronto',
+];
 
 T _enumFromName<T extends Enum>(List<T> values, Object? name, T fallback) {
   if (name is! String) return fallback;
