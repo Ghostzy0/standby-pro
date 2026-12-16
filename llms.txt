@@ -1,6 +1,6 @@
 # Standby Pro
 
-> Independent open-source Flutter bedside clock by Ghostzy0. Original repository and history preserved. Version 1.1.0 preview adds layouts, local visual focus timer, clear sample/unavailable integrations, optional city weather and defensive local preferences. No production native binary, system StandBy integration or physical phone acceptance is claimed.
+> Independent open-source Flutter bedside clock by Ghostzy0. Original repository and history preserved. Version 1.2.0 preview has layouts, a local visual focus timer, clearly labelled sample/unavailable integrations, optional weather for 18 cities in Celsius or Fahrenheit, and defensive local preferences. No production native binary, system StandBy integration or physical phone acceptance is claimed.
 
 - [Setup and platform limits](https://ghostzy0.github.io/standby-pro/guide.html)
 - [Privacy and data](https://ghostzy0.github.io/standby-pro/privacy.html)
