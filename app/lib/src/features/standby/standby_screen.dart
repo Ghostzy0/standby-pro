@@ -316,6 +316,7 @@ class _Display extends StatelessWidget {
                 loading: controller.weatherLoading,
                 error: controller.weatherError,
                 onRefresh: controller.refreshWeather,
+                availableHeight: c.maxHeight,
               ),
               StandbyWidgetType.calendar => CalendarCard(
                 snapshot: controller.snapshots.calendar,
