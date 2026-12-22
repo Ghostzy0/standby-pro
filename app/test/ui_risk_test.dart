@@ -9,6 +9,7 @@ import 'package:standby_pro/src/core/burn_in_protection.dart';
 import 'package:standby_pro/src/domain/standby_models.dart';
 import 'package:standby_pro/src/features/standby/standby_screen.dart';
 import 'package:standby_pro/src/features/standby/widgets/clock_faces.dart';
+import 'package:standby_pro/src/features/standby/widgets/integration_cards.dart';
 import 'package:standby_pro/src/state/standby_controller.dart';
 
 void main() {
@@ -276,6 +277,125 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Restore default display settings'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  for (final size in const [Size(320, 640), Size(390, 844)]) {
+    testWidgets(
+      'Duo portrait weather card shows city, temperature and condition without scrolling at ${size.width}x${size.height}',
+      (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final now = DateTime.utc(2026, 12, 16, 12, 0);
+        final fallback = IntegrationSnapshotBundle.fallback(now: now);
+        final controller = StandbyController(
+          initialSettings: const StandbySettings(
+            layoutMode: StandbyLayoutMode.duo,
+            leftWidget: StandbyWidgetType.clock,
+            rightWidget: StandbyWidgetType.weather,
+            weatherEnabled: true,
+            weatherCity: 'London',
+            burnInProtection: false,
+          ),
+          snapshots: IntegrationSnapshotBundle(
+            weather: WeatherSnapshot(
+              city: 'London',
+              condition: 'Partly cloudy',
+              temperatureCelsius: 14,
+              highCelsius: 17,
+              lowCelsius: 9,
+              updatedAt: now,
+            ),
+            calendar: fallback.calendar,
+            nowPlaying: fallback.nowPlaying,
+          ),
+          autostartTicker: false,
+        )..weatherIsLive = true;
+        addTearDown(controller.dispose);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData.dark(useMaterial3: true),
+            home: StandbyScreen(controller: controller),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        final weatherScroll = _selectedScrollView(tester, find.text('London'));
+        final viewportRect = tester.getRect(weatherScroll);
+
+        for (final label in [
+          'London',
+          '14°',
+          'Partly cloudy',
+          'High 17° · Low 9°',
+        ]) {
+          final rect = tester.getRect(find.text(label));
+          expect(
+            rect.top,
+            greaterThanOrEqualTo(viewportRect.top),
+            reason: '$label top should be visible without scrolling at $size',
+          );
+          expect(
+            rect.bottom,
+            lessThanOrEqualTo(viewportRect.bottom),
+            reason:
+                '$label bottom should be visible without scrolling at $size',
+          );
+        }
+      },
+    );
+  }
+
+  testWidgets('larger screens preserve 80px weather temperature font size', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final now = DateTime.utc(2026, 12, 16, 12, 0);
+    final fallback = IntegrationSnapshotBundle.fallback(now: now);
+    final controller = StandbyController(
+      initialSettings: const StandbySettings(
+        layoutMode: StandbyLayoutMode.duo,
+        leftWidget: StandbyWidgetType.clock,
+        rightWidget: StandbyWidgetType.weather,
+        weatherEnabled: true,
+        weatherCity: 'London',
+        burnInProtection: false,
+      ),
+      snapshots: IntegrationSnapshotBundle(
+        weather: WeatherSnapshot(
+          city: 'London',
+          condition: 'Clear sky',
+          temperatureCelsius: 21,
+          highCelsius: 24,
+          lowCelsius: 15,
+          updatedAt: now,
+        ),
+        calendar: fallback.calendar,
+        nowPlaying: fallback.nowPlaying,
+      ),
+      autostartTicker: false,
+    )..weatherIsLive = true;
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(useMaterial3: true),
+        home: StandbyScreen(controller: controller),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final tempText = tester.widget<Text>(find.text('21°'));
+    expect(tempText.style?.fontSize, 80);
+    expect(find.byType(WeatherCard), findsOneWidget);
   });
 }
 
